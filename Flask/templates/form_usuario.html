@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>{{ action }} Usuário</h2>
+<form method="POST">
+    <label>Nome:</label><br>
+    <input type="text" name="nome" value="{{ usuario['nome'] if usuario else '' }}"><br>
+
+    <label>Data de nascimento (DD-MM-AAAA):</label><br>
+    <input type="text" name="data_nascimento" value="{{ usuario['data_nascimento'] if usuario else '' }}"><br>
+
+    <label>Email:</label><br>
+    <input type="text" name="email" value="{{ usuario['email'] if usuario else '' }}"><br>
+
+    <label>Telefone:</label><br>
+    <input type="text" name="telefone" value="{{ usuario['telefone'] if usuario else '' }}"><br>
+
+    {% if not usuario %}
+    <label>cpf:</label><br>
+    <input type="text" name="cpf"><br>
+    {% endif %}
+    <br>
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

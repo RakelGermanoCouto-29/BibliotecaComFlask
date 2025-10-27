@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2> Lista de Usuários</h2>
+<a href="{{ url_for('cadastrar_usuario_web') }}">+ Novo Usuário</a>
+<table border="1" cellpadding="5">
+<tr><th>Nome</th><th>CPF</th><th>Data de nascimento</th><th>Email</th><th>Telefone</th></tr>
+{% for u in usuarios %}
+<tr>
+    <td>{{ u[1] }}</td>
+    <td>{{ u[0] }}</td>
+    <td>{{ u[2] }}</td>
+    <td>{{ u[3] }}</td>
+    <td>{{ u[4] }}</td>
+    <td>
+        <a href="{{ url_for('editar_usuario_web', cpf=u[0]) }}">Editar</a> |
+        <a href="{{ url_for('deletar_usuario_web', cpf=u[0]) }}">Excluir</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

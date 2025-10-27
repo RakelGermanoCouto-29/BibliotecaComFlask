@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>📘 Lista de Livros</h2>
+<a href="{{ url_for('cadastrar_livro_web') }}">+ Novo Livro</a>
+<table border="1" cellpadding="5">
+<tr><th>Título</th><th>Subtítulo</th><th>Editora</th><th>Ano de Publicação</th><th>Idioma</th><th>ISBN</th><th>Ações</th></tr>
+{% for l in livros %}
+<tr>
+    <td>{{ l[1] }}</td>
+    <td>{{ l[2] }}</td>
+    <td>{{ l[3] }}</td>
+    <td>{{ l[4] }}</td>
+    <td>{{ l[5] }}</td>
+    <td>{{ l[0] }}</td>
+    <td>
+        <a href="{{ url_for('editar_livro_web', isbn=l[0]) }}">Editar</a> |
+        <a href="{{ url_for('deletar_livro_web', isbn=l[0]) }}">Excluir</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

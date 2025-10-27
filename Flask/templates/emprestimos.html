@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>{{ action }} Empréstimo</h2>
+
+<form method="POST">
+    <label>Usuário:</label><br>
+    <select name="cpf">
+        {% for usuario in usuarios %}
+            <option value="{{ usuario['cpf'] }}">{{ usuario['nome'] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Livro:</label><br>
+    <select name="isbn">
+        {% for livro in livros %}
+            <option value="{{ livro['isbn'] }}">{{ livro['titulo'] }}</option>
+        {% endfor %}
+    </select><br>
+
+    <label>Data Empréstimo (DD-MM-AAAA):</label><br>
+    <input type="text" name="data_emprestimo"><br><br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<hr>
+
+<h2>Empréstimos Ativos</h2>
+<table>
+    <tr>
+        <th>Usuário</th>
+        <th>Livro</th>
+        <th>Data Empréstimo</th>
+        <th>Status</th>
+        <th>Ações</th>
+    </tr>
+    {% for e in emprestimos %}
+    <tr>
+        <td>{{ e['usuario_nome'] }}</td>
+        <td>{{ e['livro_titulo'] }}</td>
+        <td>{{ e['data_emprestimo'] }}</td>
+        <td>{{ 'Finalizado' if e['finalizado'] else 'Ativo' }}</td>
+        <td>
+            {% if not e['finalizado'] %}
+            <form method="POST" action="{{ url_for('finalizar_emprestimo_web') }}">
+                <input type="hidden" name="emprestimo_id" value="{{ e['id'] }}">
+                <button type="submit">Finalizar</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
